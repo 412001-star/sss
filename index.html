@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>背單字軟體</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 背單字</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="learning">學習</button>
+                <button class="nav-btn" data-page="manage">管理</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 學習頁面 -->
+    <div id="learning-page" class="page active">
+        <div class="learning-container">
+            <!-- 卡片 -->
+            <div class="card-wrapper">
+                <div class="card" id="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-content">
+                                <h2 id="front-word">Loading...</h2>
+                                <p class="word-count" id="word-count">1 / 1</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-content">
+                                <p class="translation"><strong id="back-translation">翻譯</strong></p>
+                                <p class="pos"><strong>詞性:</strong> <span id="back-pos">-</span></p>
+                                <p class="example"><strong>例句:</strong> <span id="back-example">-</span></p>
+                                <p class="etymology"><strong>字根:</strong> <span id="back-etymology">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制按鈕 -->
+            <div class="controls">
+                <button id="prev-btn" class="btn btn-secondary">← 上一個</button>
+                <button id="flip-btn" class="btn btn-primary">翻轉卡片</button>
+                <button id="next-btn" class="btn btn-secondary">下一個 →</button>
+            </div>
+
+            <!-- 統計信息 -->
+            <div class="stats">
+                <p>總單詞數: <strong id="total-words">0</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理頁面 -->
+    <div id="manage-page" class="page">
+        <div class="manage-container">
+            <h2>單詞管理</h2>
+
+            <!-- 新增單詞表單 -->
+            <div class="form-section">
+                <h3>新增單詞</h3>
+                <form id="add-word-form">
+                    <div class="form-group">
+                        <label for="word-input">英文單詞:</label>
+                        <input type="text" id="word-input" required placeholder="輸入英文單詞">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="translation-input">翻譯:</label>
+                            <input type="text" id="translation-input" placeholder="中文翻譯">
+                        </div>
+                        <div class="form-group">
+                            <label for="pos-input">詞性:</label>
+                            <input type="text" id="pos-input" placeholder="例: noun, verb">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="example-input">例句:</label>
+                        <textarea id="example-input" rows="2" placeholder="輸入例句 (可選)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="etymology-input">字根分析:</label>
+                        <textarea id="etymology-input" rows="2" placeholder="輸入字根分析 (可選)"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="auto-fill-btn" class="btn btn-info">🔍 自動填入</button>
+                        <button type="submit" class="btn btn-primary">新增單詞</button>
+                        <button type="reset" class="btn btn-secondary">清空</button>
+                    </div>
+                </form>
+
+                <div id="auto-fill-status" class="status-message"></div>
+            </div>
+
+            <!-- 單詞列表 -->
+            <div class="word-list-section">
+                <h3>單詞列表</h3>
+                <div id="word-list" class="word-list">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
