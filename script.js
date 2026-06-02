@@ -85,21 +85,51 @@ class WordManager {
 // ==================== API 呼叫 ====================
 class DictionaryAPI {
     static async fetchWordData(word) {
-        try {
-            const response = await fetch(
-                `https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`
-            );
+        const apiUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`;
 
-            if (!response.ok) {
-                throw new Error(`Word not found: ${word}`);
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'GET',
+                mode: 'cors',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                return this.parseData(data[0]);
             }
 
-            const data = await response.json();
-            return this.parseData(data[0]);
+            if (response.status === 403 || response.status === 429) {
+                return await this.fetchViaProxy(apiUrl);
+            }
+
+            const errorBody = await response.json().catch(() => null);
+            const message = errorBody && errorBody.title ? `${errorBody.title}` : `Word not found: ${word}`;
+            throw new Error(message);
         } catch (error) {
             console.error('API Error:', error);
             throw error;
         }
+    }
+
+    static async fetchViaProxy(apiUrl) {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`;
+        const proxyResponse = await fetch(proxyUrl, {
+            method: 'GET',
+            mode: 'cors',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!proxyResponse.ok) {
+            throw new Error('Unable to fetch word data from proxy fallback.');
+        }
+
+        const data = await proxyResponse.json();
+        return this.parseData(data[0]);
     }
 
     static parseData(data) {
@@ -109,36 +139,46 @@ class DictionaryAPI {
         let example = '';
         let etymology = '';
 
-        // 提取詞性
         if (meanings.length > 0) {
             pos = meanings[0].partOfSpeech || '';
-            
-            // 提取例句
             if (meanings[0].definitions && meanings[0].definitions.length > 0) {
                 example = meanings[0].definitions[0].example || '';
                 example = example.replace(/^"|"$/g, '');
             }
         }
 
-        // 提取詞源 (如果有)
         if (data.origin) {
             etymology = data.origin;
         } else {
             etymology = '(暫無詞源資訊)';
         }
 
-        // 提取翻譯 (使用定義作為翻譯)
-        let translation = '';
-        if (meanings.length > 0 && meanings[0].definitions && meanings[0].definitions.length > 0) {
-            translation = meanings[0].definitions[0].definition || '';
-        }
-
         return {
-            translation: translation || '(無定義)',
+            translation: '',
             pos: pos,
             example: example || '(無例句)',
             etymology: etymology
         };
+    }
+}
+
+class TranslationAPI {
+    static async fetchChineseTranslation(word) {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|zh-TW`;
+        const response = await fetch(url, {
+            method: 'GET',
+            mode: 'cors',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Translation API error');
+        }
+
+        const data = await response.json();
+        return data.responseData?.translatedText || '';
     }
 }
 
@@ -273,13 +313,15 @@ class UIController {
 
         try {
             this.showStatus('正在查詢...' + wordInput, 'loading', statusEl);
-            const data = await DictionaryAPI.fetchWordData(wordInput);
+            const [wordData, translation] = await Promise.all([
+                DictionaryAPI.fetchWordData(wordInput),
+                TranslationAPI.fetchChineseTranslation(wordInput)
+            ]);
 
-            // 自動填入表單
-            document.getElementById('translation-input').value = data.translation;
-            document.getElementById('pos-input').value = data.pos;
-            document.getElementById('example-input').value = data.example;
-            document.getElementById('etymology-input').value = data.etymology;
+            document.getElementById('translation-input').value = translation || '(暫無中文翻譯)';
+            document.getElementById('pos-input').value = wordData.pos;
+            document.getElementById('example-input').value = wordData.example;
+            document.getElementById('etymology-input').value = wordData.etymology;
 
             this.showStatus('✓ 自動填入成功！', 'success', statusEl);
         } catch (error) {
