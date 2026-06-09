@@ -8,12 +8,12 @@
 </head>
 <body class="font-sans bg-surface text-text">
     <!-- 導航欄 -->
-    <nav class="navbar bg-surface/95 border-b border-border/70 backdrop-blur-xl">
-        <div class="nav-container mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <nav class="navbar sticky top-0 z-50 border-b border-border/50 bg-surface/95 backdrop-blur-sm">
+        <div class="nav-container mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <h1 class="logo text-2xl font-semibold tracking-tight text-text">📚 背單字</h1>
             <div class="nav-buttons flex items-center gap-3">
                 <button class="nav-btn active rounded-full border border-border/70 bg-accent text-surface px-4 py-2 text-sm font-semibold transition hover:bg-accent/90" data-page="learning">學習</button>
-                <button class="nav-btn rounded-full border border-border/70 bg-surface3/80 text-text px-4 py-2 text-sm font-semibold transition hover:border-accent/80 hover:bg-surface2" data-page="manage">管理</button>
+                <button class="nav-btn rounded-full border border-border/70 bg-surface2 text-text px-4 py-2 text-sm font-semibold transition hover:border-accent/80 hover:bg-surface3" data-page="manage">管理</button>
             </div>
         </div>
     </nav>
@@ -22,16 +22,16 @@
     <div id="learning-page" class="page active">
         <div class="learning-container mx-auto max-w-4xl px-6 py-12">
             <!-- 卡片 -->
-            <div class="card-wrapper perspective-1000 mx-auto mb-12 flex h-[28rem] items-center justify-center">
-                <div class="card relative h-full w-full max-w-3xl cursor-pointer" id="card">
-                    <div class="card-inner relative h-full w-full transform-gpu transition-transform duration-700">
-                        <div class="card-front absolute inset-0 rounded-[2rem] border border-border/60 bg-surface3/90 p-10 shadow-glow backdrop-blur-sm">
+            <div class="card-wrapper mx-auto mb-12 flex h-[26rem] items-center justify-center">
+                <div class="card" id="card">
+                    <div class="card-inner">
+                        <div class="card-front rounded-[2rem] border border-border/60 bg-surface2 p-10 shadow-xl">
                             <div class="card-content flex h-full flex-col items-center justify-center text-center">
-                                <h2 id="front-word" class="text-5xl font-bold tracking-tight text-white sm:text-6xl">Loading...</h2>
+                                <h2 id="front-word" class="text-5xl font-bold tracking-tight text-text sm:text-6xl">Loading...</h2>
                                 <p class="word-count mt-6 text-sm text-text-muted" id="word-count">1 / 1</p>
                             </div>
                         </div>
-                        <div class="card-back absolute inset-0 rotate-y-180 rounded-[2rem] border border-border/60 bg-surface3/90 p-10 shadow-glow backdrop-blur-sm">
+                        <div class="card-back rounded-[2rem] border border-border/60 bg-surface2 p-10 shadow-xl">
                             <div class="card-content flex h-full flex-col justify-center gap-4 text-left">
                                 <p class="translation mb-5 text-xl text-accent"><strong id="back-translation" class="text-text">翻譯</strong></p>
                                 <p class="pos mb-3 text-sm text-text-muted"><strong class="text-text">詞性:</strong> <span id="back-pos" class="text-text">-</span></p>
@@ -45,14 +45,14 @@
 
             <!-- 控制按鈕 -->
             <div class="controls flex flex-wrap items-center justify-center gap-4">
-                <button id="prev-btn" class="btn btn-secondary rounded-full border border-border/60 bg-surface3/90 px-6 py-3 text-sm font-semibold text-text transition hover:border-accent/70 hover:bg-surface2">← 上一個</button>
-                <button id="flip-btn" class="btn btn-primary rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface shadow-glow transition hover:bg-accent/90">翻轉卡片</button>
-                <button id="next-btn" class="btn btn-secondary rounded-full border border-border/60 bg-surface3/90 px-6 py-3 text-sm font-semibold text-text transition hover:border-accent/70 hover:bg-surface2">下一個 →</button>
+                <button id="prev-btn" class="btn btn-secondary rounded-full border border-border/60 bg-surface2 px-6 py-3 text-sm font-semibold text-text transition hover:border-accent/80 hover:bg-surface3">← 上一個</button>
+                <button id="flip-btn" class="btn btn-primary rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface shadow-xl transition hover:bg-accent/90">翻轉卡片</button>
+                <button id="next-btn" class="btn btn-secondary rounded-full border border-border/60 bg-surface2 px-6 py-3 text-sm font-semibold text-text transition hover:border-accent/80 hover:bg-surface3">下一個 →</button>
             </div>
 
             <!-- 統計信息 -->
-            <div class="stats mx-auto inline-block rounded-3xl border border-border/60 bg-surface3/90 px-6 py-4 text-text shadow-glow">
-                <p class="text-sm text-text">總單詞數: <strong class="text-white" id="total-words">0</strong></p>
+            <div class="stats mx-auto inline-block rounded-3xl border border-border/60 bg-surface2 px-6 py-4 text-text shadow-xl">
+                <p class="text-sm text-text">總單詞數: <strong id="total-words" class="text-text">0</strong></p>
             </div>
         </div>
     </div>
@@ -63,47 +63,47 @@
             <h2 class="mb-8 text-3xl font-bold tracking-tight text-text">單詞管理</h2>
 
             <!-- 新增單詞表單 -->
-            <div class="form-section rounded-3xl border border-border/60 bg-surface3/90 p-8 shadow-glow backdrop-blur-sm">
+            <div class="form-section rounded-3xl border border-border/60 bg-surface2 p-8 shadow-xl">
                 <h3 class="mb-6 border-b border-border/60 pb-3 text-xl font-semibold text-text">新增單詞</h3>
                 <form id="add-word-form">
                     <div class="form-group mb-6">
                         <label for="word-input" class="mb-2 block text-sm font-medium text-text">英文單詞:</label>
-                        <input type="text" id="word-input" required placeholder="輸入英文單詞" class="w-full rounded-2xl border border-border/70 bg-surface2/90 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
+                        <input type="text" id="word-input" required placeholder="輸入英文單詞" class="w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
                     </div>
 
                     <div class="form-row grid gap-5 md:grid-cols-2">
                         <div class="form-group">
                             <label for="translation-input" class="mb-2 block text-sm font-medium text-text">翻譯:</label>
-                            <input type="text" id="translation-input" placeholder="中文翻譯" class="w-full rounded-2xl border border-border/70 bg-surface2/90 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
+                            <input type="text" id="translation-input" placeholder="中文翻譯" class="w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
                         </div>
                         <div class="form-group">
                             <label for="pos-input" class="mb-2 block text-sm font-medium text-text">詞性:</label>
-                            <input type="text" id="pos-input" placeholder="例: noun, verb" class="w-full rounded-2xl border border-border/70 bg-surface2/90 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
+                            <input type="text" id="pos-input" placeholder="例: noun, verb" class="w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20">
                         </div>
                     </div>
 
                     <div class="form-group mb-6">
                         <label for="example-input" class="mb-2 block text-sm font-medium text-text">例句:</label>
-                        <textarea id="example-input" rows="2" placeholder="輸入例句 (可選)" class="min-h-[5rem] w-full rounded-2xl border border-border/70 bg-surface2/90 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
+                        <textarea id="example-input" rows="2" placeholder="輸入例句 (可選)" class="min-h-[5rem] w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
                     </div>
 
                     <div class="form-group mb-6">
                         <label for="etymology-input" class="mb-2 block text-sm font-medium text-text">字根分析:</label>
-                        <textarea id="etymology-input" rows="2" placeholder="輸入字根分析 (可選)" class="min-h-[5rem] w-full rounded-2xl border border-border/70 bg-surface2/90 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
+                        <textarea id="etymology-input" rows="2" placeholder="輸入字根分析 (可選)" class="min-h-[5rem] w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
                     </div>
 
                     <div class="form-actions mt-4 flex flex-wrap gap-3">
-                        <button type="button" id="auto-fill-btn" class="btn btn-info rounded-full bg-accent text-surface px-5 py-3 text-sm font-semibold shadow-glow transition hover:bg-accent/90">🔍 自動填入</button>
-                        <button type="submit" class="btn btn-primary rounded-full bg-accent text-surface px-5 py-3 text-sm font-semibold shadow-glow transition hover:bg-accent/90">新增單詞</button>
-                        <button type="reset" class="btn btn-secondary rounded-full border border-border/60 bg-surface2/90 px-5 py-3 text-sm font-semibold text-text transition hover:bg-surface3">清空</button>
+                        <button type="button" id="auto-fill-btn" class="btn btn-info rounded-full bg-accent/90 text-surface px-5 py-3 text-sm font-semibold shadow-xl transition hover:bg-accent">🔍 自動填入</button>
+                        <button type="submit" class="btn btn-primary rounded-full bg-accent px-5 py-3 text-sm font-semibold text-surface shadow-xl transition hover:bg-accent/90">新增單詞</button>
+                        <button type="reset" class="btn btn-secondary rounded-full border border-border/60 bg-surface3 px-5 py-3 text-sm font-semibold text-text transition hover:bg-surface2">清空</button>
                     </div>
                 </form>
 
-                <div id="auto-fill-status" class="status-message mt-4 rounded-2xl border border-border/60 bg-surface2/80 px-4 py-3 text-sm text-text"></div>
+                <div id="auto-fill-status" class="status-message mt-4 rounded-2xl border border-border/70 bg-surface3/80 px-4 py-3 text-sm text-text"></div>
             </div>
 
             <!-- 單詞列表 -->
-            <div class="word-list-section rounded-3xl border border-border/60 bg-surface3/90 p-8 shadow-glow backdrop-blur-sm">
+            <div class="word-list-section rounded-3xl border border-border/60 bg-surface2 p-8 shadow-xl">
                 <h3 class="mb-6 border-b border-border/60 pb-3 text-xl font-semibold text-text">單詞列表</h3>
                 <div id="word-list" class="word-list grid gap-4 sm:grid-cols-2">
                     <!-- 動態生成 -->

@@ -3,10 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   * {
     @apply box-border;
   }
@@ -25,13 +21,43 @@
 @layer components {
   .page {
     display: none;
+    animation: fadeIn 0.5s ease;
   }
 
   .page.active {
     display: block;
   }
 
+  .navbar {
+    @apply border-b border-border/50;
+  }
+
+  .nav-container {
+    @apply mx-auto flex max-w-7xl items-center justify-between px-6 py-4;
+  }
+
+  .logo {
+    @apply text-2xl font-semibold tracking-tight text-text;
+  }
+
+  .nav-buttons {
+    @apply flex items-center gap-3;
+  }
+
+  .nav-btn {
+    @apply rounded-full border border-border/70 bg-surface2 px-4 py-2 text-sm font-semibold text-text transition duration-300 ease-in-out hover:border-accent/80 hover:bg-surface3;
+  }
+
+  .nav-btn.active {
+    @apply bg-accent text-surface hover:bg-accent/90;
+  }
+
+  .learning-container {
+    @apply mx-auto max-w-4xl px-6 py-12;
+  }
+
   .card-wrapper {
+    @apply mx-auto mb-12 flex h-[26rem] items-center justify-center;
     perspective: 1000px;
   }
 
@@ -50,33 +76,142 @@
 
   .card-front,
   .card-back {
-    @apply absolute inset-0 rounded-[2rem] border border-border/60 bg-surface3/90 text-text shadow-glow backdrop-blur-sm;
+    @apply absolute inset-0 rounded-[2rem] border border-border/60 bg-surface2 shadow-xl;
     backface-visibility: hidden;
   }
 
   .card-back {
     transform: rotateY(180deg);
+    overflow-y: auto;
+  }
+
+  .card-content {
+    @apply h-full w-full;
+  }
+
+  .controls {
+    @apply flex flex-wrap items-center justify-center gap-4;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-300 ease-in-out;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-surface shadow-xl hover:bg-accent/90;
+  }
+
+  .btn-secondary {
+    @apply border border-border/60 bg-surface2 text-text hover:border-accent/80 hover:bg-surface3;
+  }
+
+  .btn-info {
+    @apply bg-accent/90 text-surface hover:bg-accent;
+  }
+
+  .stats {
+    @apply mx-auto inline-block rounded-3xl border border-border/60 bg-surface2 px-6 py-4 text-text shadow-xl;
+  }
+
+  .manage-container {
+    @apply mx-auto max-w-5xl px-6 py-10;
+  }
+
+  .manage-container h2 {
+    @apply mb-8 text-3xl font-bold tracking-tight text-text;
+  }
+
+  .form-section {
+    @apply rounded-3xl border border-border/60 bg-surface2 p-8 shadow-xl;
+  }
+
+  .form-section h3 {
+    @apply mb-6 border-b border-border/60 pb-3 text-xl font-semibold text-text;
+  }
+
+  .form-group {
+    @apply mb-6;
+  }
+
+  .form-group label {
+    @apply mb-2 block text-sm font-medium text-text;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    @apply w-full rounded-2xl border border-border/70 bg-surface3 px-4 py-3 text-text outline-none transition duration-300 ease-in-out focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+
+  .form-row {
+    @apply grid gap-5 md:grid-cols-2;
+  }
+
+  .form-actions {
+    @apply mt-4 flex flex-wrap gap-3;
   }
 
   .status-message {
-    @apply hidden rounded-2xl border border-border/70 bg-surface2/80 px-4 py-3 text-sm text-text;
+    @apply hidden rounded-2xl border border-border/70 bg-surface3/80 px-4 py-3 text-sm text-text;
   }
 
   .status-message.show {
     @apply block;
   }
 
-  .word-item {
-    @apply rounded-3xl border border-border/70 bg-surface3/80 p-5 shadow-glow transition duration-300 ease-in-out;
+  .word-list-section {
+    @apply rounded-3xl border border-border/60 bg-surface2 p-8 shadow-xl;
   }
 
-  .word-item:hover {
-    @apply -translate-y-1 border-accent/70;
+  .word-list-section h3 {
+    @apply mb-6 border-b border-border/60 pb-3 text-xl font-semibold text-text;
+  }
+
+  .word-list {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .word-item {
+    @apply rounded-3xl border border-border/60 bg-surface3 p-5 transition duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .word-item-header {
+    @apply flex items-start justify-between mb-2;
+  }
+
+  .word-item-word {
+    @apply text-base font-bold text-text;
+  }
+
+  .word-item-translation {
+    @apply mb-2 text-sm text-text-muted;
+  }
+
+  .word-item-pos {
+    @apply inline-block rounded-full bg-surface3 px-3 py-1 text-[0.7rem] font-medium text-text-muted;
+  }
+
+  .word-item-actions {
+    @apply flex gap-2 mt-2;
+  }
+
+  .btn-delete {
+    @apply rounded-lg bg-danger px-3 py-2 text-xs font-semibold text-surface;
+  }
+
+  .btn-edit {
+    @apply rounded-lg bg-warning px-3 py-2 text-xs font-semibold text-surface;
+  }
+
+  .empty-state {
+    @apply text-center px-5 py-10 text-text-muted;
   }
 }
 
-@layer utilities {
-  .rotate-y-180 {
-    transform: rotateY(180deg);
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
